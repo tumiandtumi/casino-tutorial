@@ -7,13 +7,31 @@
   "endMessage": "これでチュートリアル終了です！",
   "bgm": "lounge",
   "setup": {
-    "deck": "10H 7C 6S 10D 4H AS",
+    "deck": "10H 7C 6S 10D 4H AS \n8H 10D 7D AD 7S\n10H 8H AD 7D 7S",
     "chips": 100
   },
   "steps": [
     {
       "type": "text",
       "text": "ブラックジャックは手札の数字の合計が21を超えないようにしつつディーラーより高い数字を目指すゲームです。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "text",
+      "text": "プレイヤーがチップをベットした後にカードが配られます。\n",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "text",
+      "text": "カードが配られた後ヒット(カードを引く)、スタンド(配られた手札で勝負)ができます。",
       "position": "auto",
       "advance": "tap",
       "seconds": 3,
@@ -131,6 +149,189 @@
       "text": "",
       "highlight": "",
       "position": "auto"
+    },
+    {
+      "type": "text",
+      "text": "今回はチップをベットしてみましょう。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "input",
+      "action": "bet",
+      "params": {
+        "amount": 10
+      },
+      "text": "ベットしてみましょう。",
+      "hint": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "deal",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "input",
+      "action": "hit",
+      "params": {},
+      "text": "ヒットしてみましょう。",
+      "hint": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "text",
+      "text": "手札の合計が21を超えるとバーストとなりゲームに負けてしまいます。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "reveal",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "settle",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "text",
+      "text": "ゲームに負けた場合ベットしたチップを失います。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "chip-count",
+      "sound": "auto"
+    },
+    {
+      "type": "text",
+      "text": "次のチュートリアルを行います。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "clear",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "input",
+      "action": "bet",
+      "params": {
+        "amount": 10
+      },
+      "text": "ベットしましょう。",
+      "hint": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "deal",
+      "params": {},
+      "finger": false,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "text",
+      "text": "手札の合計が21なのでスタンド(配られた手札で勝負)をしましょう。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "player-total",
+      "sound": "auto"
+    },
+    {
+      "type": "input",
+      "action": "stand",
+      "params": {},
+      "text": "",
+      "hint": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "reveal",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "dealer_play",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "demo",
+      "action": "settle",
+      "params": {},
+      "finger": true,
+      "speed": "normal",
+      "text": "",
+      "highlight": "",
+      "position": "auto"
+    },
+    {
+      "type": "text",
+      "text": "勝ちの場合は掛け金分もらえます。\n引き分けの場合は掛け金が返却されます。\n",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
+    },
+    {
+      "type": "text",
+      "text": "　これでチュートリアルは終了です。\n　もし何か分からないことがあれば、\n　ディーラーの人に聞いてください。",
+      "position": "auto",
+      "advance": "tap",
+      "seconds": 3,
+      "highlight": "",
+      "sound": "auto"
     }
   ]
 }
