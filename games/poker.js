@@ -240,6 +240,7 @@
         const c = el('div', 'bj-card' + (hidden ? ' bj-back' : '') + (enter ? ' bj-enter' : '') + (best ? ' pk-best' : ''));
         if (!hidden) {
           if (card.suit === 'H' || card.suit === 'D') c.classList.add('bj-red');
+          c.dataset.rank = card.rank;
           c.append(el('span', 'bj-rank', card.rank), el('span', 'bj-suit', SUITS[card.suit]), el('span', 'bj-pip', SUITS[card.suit]));
         }
         return c;
@@ -425,6 +426,7 @@
           S.stage = 'done';
           showBanner(text, kind);
           ctx.sfx(kind === 'win' ? 'win' : (kind === 'lose' ? 'lose' : 'tap'));
+          if (ctx.report) ctx.report({ game: 'poker', win: kind === 'win' });
           render(false);
           await wait(900, o);
         },

@@ -1,12 +1,5 @@
 [
   {
-    "id": "blackjack-basic",
-    "title": "ブラックジャックの遊び方",
-    "game": "blackjack",
-    "description": "21に近い方が勝ち。見本を見たあと、実際に操作して覚えよう。",
-    "updatedAt": "2026-10-28T00:15:27.267Z"
-  },
-  {
     "id": "blackjack-1",
     "title": "ブラックジャックの遊び方",
     "game": "blackjack",
@@ -26,6 +19,13 @@
     "game": "blackjack",
     "description": "ブラックジャックのルールを説明します",
     "updatedAt": "2026-12-15T00:19:03.006Z"
+  },
+  {
+    "id": "blackjack-basic",
+    "title": "ブラックジャックの遊び方",
+    "game": "blackjack",
+    "description": "21に近い方が勝ち。見本を見たあと、実際に操作して覚えよう。",
+    "updatedAt": "2026-12-15T03:47:05.710Z"
   },
   {
     "id": "poker-basic",

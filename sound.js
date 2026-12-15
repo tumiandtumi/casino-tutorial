@@ -87,7 +87,29 @@
     win(t) { [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.09, 0.25, { type: 'triangle', vol: 0.2 })); },
     lose(t) { [392, 330, 262].forEach((f, i) => tone(f, t + i * 0.14, 0.3, { type: 'triangle', vol: 0.18 })); },
     spin(t) { for (let i = 0; i < 10; i++) tone(1200, t + i * 0.08 * (1 + i * 0.12), 0.03, { type: 'square', vol: 0.04 }); },
-    page(t) { tone(660, t, 0.06, { type: 'sine', vol: 0.08 }); }
+    page(t) { tone(660, t, 0.06, { type: 'sine', vol: 0.08 }); },
+    // ---- ここから不穏な音(特別なファイル用) ----
+    whisper(t) {
+      for (let i = 0; i < 5; i++) noise(t + i * 0.18 + Math.random() * 0.05, 0.22, 0.35, 900 + Math.random() * 1600);
+    },
+    heartbeat(t) {
+      tone(55, t, 0.18, { type: 'sine', vol: 0.55, slideTo: 40 });
+      tone(52, t + 0.26, 0.22, { type: 'sine', vol: 0.45, slideTo: 38 });
+    },
+    stinger(t) {
+      [233, 247, 349, 370, 523].forEach((f) => tone(f, t, 1.6, { type: 'sawtooth', vol: 0.06 }));
+      noise(t, 0.6, 0.25, 400);
+    },
+    drone(t) {
+      tone(41, t, 4.5, { type: 'sawtooth', vol: 0.09 });
+      tone(43.5, t, 4.5, { type: 'sine', vol: 0.12 });
+      tone(82, t + 0.5, 4, { type: 'triangle', vol: 0.04 });
+    },
+    glitch(t) {
+      for (let i = 0; i < 14; i++) tone(200 + Math.random() * 3000, t + i * 0.025, 0.02, { type: 'square', vol: 0.05 });
+    },
+    tick(t) { tone(1800, t, 0.015, { type: 'square', vol: 0.05 }); noise(t, 0.02, 0.15, 5000); },
+    knock(t) { [0, 0.22, 0.44].forEach((d) => { tone(90, t + d, 0.09, { type: 'sine', vol: 0.5, slideTo: 60 }); noise(t + d, 0.05, 0.3, 300); }); }
   };
 
   function sfx(name) {
@@ -105,6 +127,13 @@
       chords: [[62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71], [57, 61, 64, 67]],
       bass: [38, 43, 36, 45],
       wave: 'triangle'
+    },
+    // 低いうなり(特別なファイル用)
+    abyss: {
+      bpm: 40,
+      chords: [[38, 39, 45], [37, 38, 44], [38, 41, 45], [36, 37, 43]],
+      bass: [26, 25, 26, 24],
+      wave: 'sawtooth'
     },
     night: {
       bpm: 72,

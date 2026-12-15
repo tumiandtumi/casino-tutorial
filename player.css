@@ -327,3 +327,220 @@ button { font-family: inherit; }
   .pk-board .bj-card, .pk-slot { width: 44px; height: 62px; }
   .pk-opp .bj-card { width: 38px; height: 54px; }
 }
+
+/* ================= 演出(特別なファイル用) ================= */
+.tp-stage.tp-black-mode::before {
+  content: ""; position: absolute; inset: 0; z-index: 33; background: #000;
+  animation: tp-black-in .5s ease both;
+}
+@keyframes tp-black-in { from { opacity: 0; } }
+.tp-stage.tp-black-mode .tp-textbox {
+  top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: #e4dccd !important; text-align: center; font-size: 17px; letter-spacing: .06em; line-height: 2;
+}
+.tp-stage.tp-black-mode .tp-textbox::before { display: none; }
+.tp-stage.tp-black-mode .tp-next { color: #7a1c1c; }
+.tp-textbox.tp-voice-m { border-color: #6e1515; background: #150808; color: #f0d8d2; letter-spacing: .08em; }
+.tp-textbox.tp-voice-m .tp-text { display: inline-block; animation: tp-jitter 2.6s steps(1) infinite; }
+@keyframes tp-jitter {
+  0%, 90%, 100% { transform: none; text-shadow: none; }
+  91% { transform: translate(1px, -1px); text-shadow: -2px 0 rgba(255, 30, 30, .7), 2px 0 rgba(0, 220, 255, .5); }
+  94% { transform: translate(-2px, 1px); text-shadow: 2px 0 rgba(255, 30, 30, .7); }
+  97% { transform: none; opacity: .4; }
+}
+.tp-root.tp-fx-glitch .tp-board { animation: tp-glitch 2.8s steps(1) infinite; }
+@keyframes tp-glitch {
+  0%, 86%, 100% { filter: none; transform: none; }
+  87% { filter: hue-rotate(80deg) saturate(3); transform: translateX(4px); }
+  89% { filter: invert(1) contrast(1.6); transform: translateX(-5px) skewX(3deg); }
+  92% { filter: grayscale(1) brightness(.5); transform: none; }
+}
+.tp-root.tp-fx-red::after {
+  content: ""; position: absolute; inset: 0; z-index: 55; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(110, 0, 0, .6));
+  animation: tp-red-breathe 1.8s ease-in-out infinite;
+}
+@keyframes tp-red-breathe { 50% { opacity: .45; } }
+.tp-root.tp-fx-shake { animation: tp-shake-all .55s ease; }
+@keyframes tp-shake-all {
+  20% { transform: translate(-6px, 2px); } 40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, 1px); } 80% { transform: translate(3px, 0); }
+}
+
+/* 最初からディーラーが持っているカード(枚数が多いときは重ねる) */
+.bj-hand.bj-many .bj-card { margin-left: -46px; }
+.bj-hand.bj-many .bj-card:first-child { margin-left: 0; }
+.bj-name {
+  position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%);
+  font-size: 9px; font-weight: 700; color: rgba(251, 248, 241, .75); white-space: nowrap;
+}
+.bj-hand.bj-many .bj-name { display: none; }
+.bj-hand.bj-many .bj-card:last-child .bj-name { display: block; }
+
+/* ================= スロット ================= */
+.sl-table { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px; }
+.sl-pay { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; border-radius: 10px; background: rgba(0, 0, 0, .25); }
+.sl-pay-row { display: flex; flex-direction: column; align-items: center; font-size: 11px; }
+.sl-pay-sym { font-size: 12px; font-weight: 800; letter-spacing: -.05em; }
+.sl-pay-x { color: var(--gold); font-weight: 800; }
+.sl-machine { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sl-reels { display: flex; gap: 8px; padding: 12px; border-radius: 18px; background: linear-gradient(180deg, #3b2412, #1c1008); border: 3px solid var(--gold); box-shadow: inset 0 0 18px rgba(0,0,0,.6); }
+.sl-reel { width: 78px; height: 96px; border-radius: 10px; background: linear-gradient(180deg, #ddd 0%, #fff 30%, #fff 70%, #ccc 100%); display: grid; place-items: center; overflow: hidden; }
+.sl-face { font-size: 40px; font-weight: 900; color: #c4302b; font-family: "Arial Black", var(--font); }
+.sl-reel.sl-spinning .sl-face { filter: blur(2px); transform: translateY(4px); }
+.sl-history { min-height: 0; overflow: hidden; padding: 6px 10px; border-radius: 10px; background: rgba(0, 0, 0, .25); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sl-history:empty { display: none; }
+.sl-history-title { font-size: 10px; letter-spacing: .2em; color: rgba(251, 248, 241, .55); margin-bottom: 2px; }
+.sl-history-row { padding: 1px 0; color: rgba(251, 248, 241, .85); cursor: pointer; }
+.sl-controls { grid-template-columns: 1fr 1fr; }
+
+/* ================= サイコロ(大小) ================= */
+.dc-table { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 14px; }
+.dc-dice { display: flex; gap: 14px; }
+.dc-dice.dc-empty { opacity: .35; }
+.dc-dice.dc-shake { animation: tp-shake-all .25s linear infinite; }
+.dc-die { width: 62px; height: 62px; padding: 8px; border-radius: 12px; background: #fbf8f1; box-shadow: 0 4px 10px rgba(0,0,0,.4); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.dc-pip { width: 11px; height: 11px; margin: auto; border-radius: 50%; background: #1b1b1f; }
+.dc-pip.dc-off { background: transparent; }
+.dc-one .dc-pip:not(.dc-off) { background: #c4302b; width: 15px; height: 15px; }
+.dc-total { min-height: 26px; padding: 2px 14px; border-radius: 99px; background: rgba(0,0,0,.35); font-size: 15px; font-weight: 800; }
+.dc-spots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.dc-spot { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 0; border-radius: 14px; border: 2px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+.dc-spot-label { font-size: 30px; font-weight: 900; }
+.dc-spot-sub { font-size: 11px; color: rgba(251, 248, 241, .7); }
+.dc-big { background: rgba(196, 48, 43, .35); }
+.dc-small { background: rgba(40, 90, 170, .35); }
+.dc-note { font-size: 11px; color: rgba(251, 248, 241, .55); }
+
+/* ================= 案内役(アバター) ================= */
+.tp-avatar, .tp-avatar-name { display: none; }
+.tp-textbox.tp-has-avatar { padding-left: 86px; min-height: 92px; }
+.tp-textbox.tp-has-avatar .tp-avatar { display: block; position: absolute; left: 10px; top: 50%; width: 66px; height: 66px; transform: translateY(-50%); cursor: pointer; }
+.tp-textbox.tp-has-avatar .tp-avatar-name { display: block; position: absolute; left: 84px; top: -11px; padding: 1px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #ff7aa8; color: #fff; }
+.tp-avatar svg { width: 100%; height: 100%; display: block; }
+.tp-avatar .lk-eye-x, .tp-avatar .lk-grin { display: none; }
+.tp-avatar-happy svg { animation: lk-bounce 1.6s ease-in-out infinite; }
+@keyframes lk-bounce { 50% { transform: translateY(-3px); } }
+.tp-avatar-odd .lk-pupil { transform: translate(2px, 1px); }
+.tp-avatar-broken .lk-eye { display: none; }
+.tp-avatar-broken .lk-eye-x { display: inline; }
+.tp-avatar-broken .lk-smile { display: none; }
+.tp-avatar-broken .lk-grin { display: inline; }
+.tp-avatar-broken svg { animation: tp-jitter 1.8s steps(1) infinite; }
+.tp-avatar-empty .lk-body { fill: transparent; stroke: #888; stroke-dasharray: 4 4; }
+.tp-avatar-empty .lk-eye, .tp-avatar-empty .lk-smile, .tp-avatar-empty .lk-ear-in, .tp-avatar-empty .lk-cheek { display: none; }
+
+/* ================= テーマ:ラッキーアイランド ================= */
+.tp-root.tp-theme-lucky { background: radial-gradient(120% 90% at 50% 20%, #fff3c7 0%, #ffc7de 45%, #8fd8e8 100%); color: #3a2a44; }
+.tp-theme-lucky .tp-header { background: rgba(255, 255, 255, .6); border-bottom-color: rgba(255, 122, 168, .4); }
+.tp-theme-lucky .tp-title { color: #c23f77; }
+.tp-theme-lucky .tp-mute { background: #fff; color: #c23f77; border-color: #ffc7de; }
+.tp-theme-lucky .tp-progress-bar { background: #ff7aa8; }
+.tp-theme-lucky .tp-textbox { background: #fffdfa; border-color: #ff9cc0; color: #3a2a44; border-radius: 22px; }
+.tp-theme-lucky .tp-textbox.tp-prompt::before { background: #ff7aa8; color: #fff; }
+.tp-theme-lucky .tp-cover { background: rgba(255, 214, 230, .88); color: #3a2a44; }
+.tp-theme-lucky .tp-cover-desc, .tp-theme-lucky .tp-cover-meta { color: #6d5a75; }
+.tp-theme-lucky .tp-cover-game { border-color: #ff7aa8; color: #c23f77; }
+.tp-theme-lucky .tp-cover-btn { background: linear-gradient(180deg, #ff9cc0, #ff6f9f); color: #fff; box-shadow: 0 6px 0 #d44f7f; }
+.tp-theme-lucky .bj-chipcount, .tp-theme-lucky .rl-bettotal, .tp-theme-lucky .dc-total { background: rgba(255, 255, 255, .75); color: #c23f77; }
+.tp-theme-lucky .bj-controls, .tp-theme-lucky .rl-controls { background: rgba(255, 255, 255, .55); border-top-color: rgba(255, 122, 168, .3); }
+.tp-theme-lucky .bj-btn { background: #fff; color: #c23f77; border-color: #ffb3cf; }
+.tp-theme-lucky.tp-root .bj-input .bj-btn { background: #ff7aa8; color: #fff; }
+.tp-theme-lucky .rl-board .rl-grid, .tp-theme-lucky .sl-pay, .tp-theme-lucky .sl-history { background: rgba(255, 255, 255, .45); }
+.tp-theme-lucky .sl-pay, .tp-theme-lucky .sl-history, .tp-theme-lucky .sl-history-row, .tp-theme-lucky .dc-note, .tp-theme-lucky .sl-history-title { color: #6d5a75; }
+.tp-theme-lucky .dc-spot { color: #fff; border-color: #fff; }
+.tp-theme-lucky .bj-label, .tp-theme-lucky .rl-result-label { color: #6d5a75; }
+.tp-theme-lucky .tp-spot { border-color: #ff7aa8; }
+
+/* 少しずつ色が抜けていく */
+.tp-root.tp-theme-lucky-dim { background: radial-gradient(120% 90% at 50% 20%, #e9e2cf 0%, #c9b4bd 45%, #7d9aa1 100%); color: #2a2230; filter: saturate(.7); }
+.tp-theme-lucky-dim .tp-textbox { background: #f4f0ea; border-color: #b78a9b; color: #2a2230; border-radius: 22px; }
+.tp-theme-lucky-dim .tp-textbox .tp-avatar-name { background: #8f5a6d; }
+.tp-theme-lucky-dim .bj-btn { background: #eee; color: #6b3b4c; }
+.tp-root.tp-theme-lucky-dark { background: radial-gradient(120% 90% at 50% 25%, #2a0f1d 0%, #10060c 70%, #000 100%); color: #e8d4dc; }
+.tp-theme-lucky-dark .tp-textbox { background: #160910; border-color: #7a1f3e; color: #f1d3dd; border-radius: 22px; }
+.tp-theme-lucky-dark .tp-textbox .tp-avatar-name { background: #7a1f3e; }
+.tp-theme-lucky-dark .tp-cover-btn { background: #7a1f3e; color: #fff; box-shadow: 0 6px 0 #3d0f1f; }
+/* ラッキー系テーマの中の「書き込み」:かわいい画面に、赤いクレヨンで書かれたように見せる */
+.tp-root[class*="tp-theme-lucky"] .tp-textbox.tp-voice-m { background: #fff8f0; border: 2px dashed #b3122e; border-radius: 6px 18px 8px 22px; color: #b3122e; font-weight: 700; transform: rotate(-1.2deg); box-shadow: 0 0 0 4px rgba(179, 18, 46, .08); }
+.tp-root.tp-theme-lucky-dark .tp-textbox.tp-voice-m { background: #0c0306; color: #ff4d6d; border-color: #ff4d6d; }
+
+/* >>> smile (build_smile.py が自動で書く) */
+/* ニコの顔(気分ごとに目と口を入れ替える) */
+.nk .nk-eyes-happy, .nk .nk-eyes-open, .nk .nk-eyes-stare, .nk .nk-eyes-human, .nk .nk-eyes-hole, .nk .nk-mouth-s, .nk .nk-mouth-w, .nk .nk-mouth-h, .nk .nk-mouth-x, .nk .nk-cheeks, .nk .nk-crack, .nk .nk-inner, .nk .nk-shade { display: none; }
+.nk .nk-iris { transform: translate(calc(var(--nk-x, 0) * 3.6px), calc(var(--nk-y, 0) * 3px)); transition: transform .09s linear; }
+.nk .sm-iris-big, .sm-eye-svg .sm-iris-big { transform: translate(calc(var(--nk-x, 0) * 34px), calc(var(--nk-y, 0) * 18px)); }
+@keyframes nk-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.tp-avatar-nk-happy .nk-eyes-happy, .tp-avatar-nk-happy .nk-mouth-s, .tp-avatar-nk-happy .nk-cheeks, .nkm-happy .nk-eyes-happy, .nkm-happy .nk-mouth-s, .nkm-happy .nk-cheeks { display: inline; }
+.tp-avatar-nk-peer .nk-eyes-human, .tp-avatar-nk-peer .nk-mouth-s, .tp-avatar-nk-peer .nk-cheeks, .nkm-peer .nk-eyes-human, .nkm-peer .nk-mouth-s, .nkm-peer .nk-cheeks { display: inline; }
+.tp-avatar-nk-human .nk-eyes-human, .tp-avatar-nk-human .nk-mouth-h, .tp-avatar-nk-human .nk-shade, .nkm-human .nk-eyes-human, .nkm-human .nk-mouth-h, .nkm-human .nk-shade { display: inline; }
+.tp-avatar-nk-human .nk-face, .nkm-human .nk-face { fill:#f1e6d6 }
+.tp-avatar-nk-human .nk-eyes-human, .nkm-human .nk-eyes-human { transform-box:view-box;transform-origin:60px 60px;transform:scale(1.12) }
+.tp-avatar-nk-open .nk-eyes-open, .tp-avatar-nk-open .nk-mouth-s, .tp-avatar-nk-open .nk-cheeks, .nkm-open .nk-eyes-open, .nkm-open .nk-mouth-s, .nkm-open .nk-cheeks { display: inline; }
+.tp-avatar-nk-open .nk-eyes-open, .nkm-open .nk-eyes-open { animation:nk-blink 4.2s infinite;transform-box:view-box;transform-origin:60px 60px }
+.tp-avatar-nk-stare .nk-eyes-stare, .tp-avatar-nk-stare .nk-mouth-s, .tp-avatar-nk-stare .nk-cheeks, .nkm-stare .nk-eyes-stare, .nkm-stare .nk-mouth-s, .nkm-stare .nk-cheeks { display: inline; }
+.tp-avatar-nk-wide .nk-eyes-stare, .tp-avatar-nk-wide .nk-mouth-w, .nkm-wide .nk-eyes-stare, .nkm-wide .nk-mouth-w { display: inline; }
+.tp-avatar-nk-wide .nk-eyes-stare, .nkm-wide .nk-eyes-stare { transform-box:view-box;transform-origin:60px 60px;transform:scale(1.22) }
+.tp-avatar-nk-broken .nk-eyes-hole, .tp-avatar-nk-broken .nk-mouth-x, .tp-avatar-nk-broken .nk-crack, .tp-avatar-nk-broken .nk-shade, .nkm-broken .nk-eyes-hole, .nkm-broken .nk-mouth-x, .nkm-broken .nk-crack, .nkm-broken .nk-shade { display: inline; }
+.tp-avatar-nk-broken .nk-face, .nkm-broken .nk-face { fill:#e6dccb }
+.tp-avatar-nk-broken .nk-all, .nkm-broken .nk-all { transform-box:view-box;transform-origin:60px 64px;transform:rotate(-9deg) }
+.tp-avatar-nk-final .nk-eyes-human, .tp-avatar-nk-final .nk-mouth-x, .tp-avatar-nk-final .nk-crack, .tp-avatar-nk-final .nk-inner, .tp-avatar-nk-final .nk-shade, .nkm-final .nk-eyes-human, .nkm-final .nk-mouth-x, .nkm-final .nk-crack, .nkm-final .nk-inner, .nkm-final .nk-shade { display: inline; }
+.tp-avatar-nk-final .nk-face, .nkm-final .nk-face { fill:#e9dccb }
+.tp-avatar-nk-final .nk-eyes-human, .nkm-final .nk-eyes-human { transform-box:view-box;transform-origin:60px 58px;transform:scale(1.25) }
+.nkm-happy .nk-eyes-happy, .nkm-happy .nk-mouth-s, .nkm-happy .nk-cheeks { display: inline; }
+/* ---------- SMILE CASINO のテーマ(特別なファイル用) ---------- */
+.tp-root.tp-theme-smile { background: radial-gradient(130% 90% at 50% 10%, #fffbe6 0%, #ffe0ef 40%, #d7f3ea 100%); color: #3b2a4a; }
+.tp-theme-smile .tp-header, .tp-theme-smile-dim .tp-header { background: rgba(255, 255, 255, .62); border-bottom-color: rgba(255, 111, 163, .35); }
+.tp-theme-smile .tp-title { color: #d2457f; }
+.tp-theme-smile .tp-mute { background: #fff; color: #d2457f; border-color: #ffd1e3; }
+.tp-theme-smile .tp-progress-bar { background: linear-gradient(90deg, #ff9cc0, #ffd36e); }
+.tp-theme-smile .tp-textbox { background: #fffefa; border-color: #ffb0cc; color: #3b2a4a; border-radius: 24px; }
+.tp-theme-smile .tp-textbox .tp-avatar-name { background: #ff6fa3; }
+.tp-theme-smile .tp-textbox.tp-prompt::before { background: #ff6fa3; color: #fff; }
+.tp-theme-smile .tp-cover { background: rgba(255, 236, 244, .9); color: #3b2a4a; }
+.tp-theme-smile .tp-cover-desc, .tp-theme-smile .tp-cover-meta { color: #7a6585; }
+.tp-theme-smile .tp-cover-game { border-color: #ff6fa3; color: #d2457f; }
+.tp-theme-smile .tp-cover-btn { background: linear-gradient(180deg, #ffa8c8, #ff6fa3); color: #fff; box-shadow: 0 6px 0 #d34d82; }
+.tp-theme-smile .bj-chipcount, .tp-theme-smile .rl-bettotal { background: rgba(255, 255, 255, .78); color: #d2457f; }
+.tp-theme-smile .bj-controls, .tp-theme-smile .rl-controls { background: rgba(255, 255, 255, .58); border-top-color: rgba(255, 111, 163, .3); }
+.tp-theme-smile .bj-btn { background: #fff; color: #d2457f; border-color: #ffc3d9; }
+.tp-theme-smile.tp-root .bj-input .bj-btn { background: #ff6fa3; color: #fff; }
+.tp-theme-smile .sl-pay, .tp-theme-smile .sl-history, .tp-theme-smile .rl-board .rl-grid { background: rgba(255, 255, 255, .5); }
+.tp-theme-smile .sl-pay, .tp-theme-smile .sl-history, .tp-theme-smile .sl-history-row, .tp-theme-smile .sl-history-title { color: #7a6585; }
+.tp-theme-smile .bj-label, .tp-theme-smile .rl-result-label { color: #7a6585; }
+.tp-theme-smile .tp-spot { border-color: #ff6fa3; }
+
+/* 少しくすんだ章(ブラックジャック) */
+.tp-root.tp-theme-smile-dim { background: radial-gradient(130% 90% at 50% 10%, #eee8d6 0%, #d6bcc8 45%, #93aaa3 100%); color: #2c2232; filter: saturate(.72); }
+.tp-theme-smile-dim .tp-textbox { background: #f5f1ea; border-color: #b98ea0; color: #2c2232; border-radius: 24px; }
+.tp-theme-smile-dim .tp-textbox .tp-avatar-name { background: #8f5a6d; }
+.tp-theme-smile-dim .bj-btn { background: #eee; color: #6b3b4c; }
+.tp-theme-smile-dim .bj-card[data-rank="K"] { background: #fbf8f1 url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%22136%22%20rx%3D%229%22%20fill%3D%22%23fbf8f1%22%20stroke%3D%22%23c9bfae%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%229%22%20y%3D%2222%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%2291%22%20y%3D%22118%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%20transform%3D%22rotate%28180%2091%20122%29%22%3EK%3C%2Ftext%3E%3Cpath%20d%3D%22M28%2036%20L34%2020%20L43%2031%20L50%2015%20L57%2031%20L66%2020%20L72%2036%20Z%22%20fill%3D%22%23d9b34a%22%20stroke%3D%22%239b7a22%22%20stroke-width%3D%221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2272%22%20rx%3D%2226%22%20ry%3D%2232%22%20fill%3D%22%23ece3d3%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3Cellipse%20cx%3D%2239.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Cellipse%20cx%3D%2260.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2261.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2080%20Q50%20106%2075%2080%22%20fill%3D%22none%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2085%20v4%20M37%2089%20v4.5%20M43%2091.5%20v4.5%20M50%2092.5%20v4.5%20M57%2091.5%20v4.5%20M63%2089%20v4.5%20M69%2085%20v4%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M34%20108%20Q50%20120%2066%20108%22%20fill%3D%22none%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.tp-theme-smile-dim .bj-card[data-rank="K"] > * { visibility: hidden; }
+.tp-theme-smile-dim .bj-back { background: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20width%3D%22100%22%20height%3D%22140%22%20fill%3D%22%233a0712%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2266%22%20rx%3D%2230%22%20ry%3D%2238%22%20fill%3D%22%234e0c19%22%2F%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%2258%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%2314020a%22%2F%3E%3Cellipse%20cx%3D%2262%22%20cy%3D%2258%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%2314020a%22%2F%3E%3Cpath%20d%3D%22M28%2078%20Q50%20102%2072%2078%22%20fill%3D%22none%22%20stroke%3D%22%2314020a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat, #3a0712; opacity: .96; }
+
+/* 暗い章(ポーカー):絵札も、カードの裏も、顔になる */
+.tp-root.tp-theme-smile-dark { background: radial-gradient(120% 90% at 50% 25%, #2b0b17 0%, #0f0409 72%, #000 100%); color: #ecd6de; }
+.tp-theme-smile-dark .tp-header { background: rgba(0, 0, 0, .4); border-bottom-color: #4a0f22; }
+.tp-theme-smile-dark .tp-title { color: #ff5c86; }
+.tp-theme-smile-dark .tp-textbox { background: #150810; border-color: #7a1f3e; color: #f3d6df; border-radius: 24px; }
+.tp-theme-smile-dark .tp-textbox .tp-avatar-name { background: #7a1f3e; }
+.tp-theme-smile-dark .tp-cover-btn { background: #7a1f3e; color: #fff; box-shadow: 0 6px 0 #3d0f1f; }
+.tp-theme-smile-dark .bj-card[data-rank="K"] { background: #fbf8f1 url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%22136%22%20rx%3D%229%22%20fill%3D%22%23fbf8f1%22%20stroke%3D%22%23c9bfae%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%229%22%20y%3D%2222%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%3EK%3C%2Ftext%3E%3Ctext%20x%3D%2291%22%20y%3D%22118%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%20transform%3D%22rotate%28180%2091%20122%29%22%3EK%3C%2Ftext%3E%3Cpath%20d%3D%22M28%2036%20L34%2020%20L43%2031%20L50%2015%20L57%2031%20L66%2020%20L72%2036%20Z%22%20fill%3D%22%23d9b34a%22%20stroke%3D%22%239b7a22%22%20stroke-width%3D%221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2272%22%20rx%3D%2226%22%20ry%3D%2232%22%20fill%3D%22%23ece3d3%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3Cellipse%20cx%3D%2239.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Cellipse%20cx%3D%2260.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2261.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2080%20Q50%20106%2075%2080%22%20fill%3D%22none%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2085%20v4%20M37%2089%20v4.5%20M43%2091.5%20v4.5%20M50%2092.5%20v4.5%20M57%2091.5%20v4.5%20M63%2089%20v4.5%20M69%2085%20v4%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M34%20108%20Q50%20120%2066%20108%22%20fill%3D%22none%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.tp-theme-smile-dark .bj-card[data-rank="Q"] { background: #fbf8f1 url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%22136%22%20rx%3D%229%22%20fill%3D%22%23fbf8f1%22%20stroke%3D%22%23c9bfae%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%229%22%20y%3D%2222%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%3EQ%3C%2Ftext%3E%3Ctext%20x%3D%2291%22%20y%3D%22118%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%20transform%3D%22rotate%28180%2091%20122%29%22%3EQ%3C%2Ftext%3E%3Cpath%20d%3D%22M28%2036%20L34%2020%20L43%2031%20L50%2015%20L57%2031%20L66%2020%20L72%2036%20Z%22%20fill%3D%22%23d9b34a%22%20stroke%3D%22%239b7a22%22%20stroke-width%3D%221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2272%22%20rx%3D%2226%22%20ry%3D%2232%22%20fill%3D%22%23ece3d3%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3Cellipse%20cx%3D%2239.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Cellipse%20cx%3D%2260.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2261.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2080%20Q50%20106%2075%2080%22%20fill%3D%22none%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2085%20v4%20M37%2089%20v4.5%20M43%2091.5%20v4.5%20M50%2092.5%20v4.5%20M57%2091.5%20v4.5%20M63%2089%20v4.5%20M69%2085%20v4%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M34%20108%20Q50%20120%2066%20108%22%20fill%3D%22none%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.tp-theme-smile-dark .bj-card[data-rank="J"] { background: #fbf8f1 url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2296%22%20height%3D%22136%22%20rx%3D%229%22%20fill%3D%22%23fbf8f1%22%20stroke%3D%22%23c9bfae%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%229%22%20y%3D%2222%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%3EJ%3C%2Ftext%3E%3Ctext%20x%3D%2291%22%20y%3D%22118%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20fill%3D%22%237a1022%22%20font-family%3D%22serif%22%20transform%3D%22rotate%28180%2091%20122%29%22%3EJ%3C%2Ftext%3E%3Cpath%20d%3D%22M28%2036%20L34%2020%20L43%2031%20L50%2015%20L57%2031%20L66%2020%20L72%2036%20Z%22%20fill%3D%22%23d9b34a%22%20stroke%3D%22%239b7a22%22%20stroke-width%3D%221%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2272%22%20rx%3D%2226%22%20ry%3D%2232%22%20fill%3D%22%23ece3d3%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3Cellipse%20cx%3D%2239.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Cellipse%20cx%3D%2260.5%22%20cy%3D%2266%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%230b0508%22%2F%3E%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2261.5%22%20cy%3D%2264%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2080%20Q50%20106%2075%2080%22%20fill%3D%22none%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2085%20v4%20M37%2089%20v4.5%20M43%2091.5%20v4.5%20M50%2092.5%20v4.5%20M57%2091.5%20v4.5%20M63%2089%20v4.5%20M69%2085%20v4%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M34%20108%20Q50%20120%2066%20108%22%20fill%3D%22none%22%20stroke%3D%22%23b9ab94%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.tp-theme-smile-dark .bj-card[data-rank="K"] > *, .tp-theme-smile-dark .bj-card[data-rank="Q"] > *, .tp-theme-smile-dark .bj-card[data-rank="J"] > * { visibility: hidden; }
+.tp-theme-smile-dark .bj-back { background: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20140%22%3E%3Crect%20width%3D%22100%22%20height%3D%22140%22%20fill%3D%22%233a0712%22%2F%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2266%22%20rx%3D%2230%22%20ry%3D%2238%22%20fill%3D%22%234e0c19%22%2F%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%2258%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%2314020a%22%2F%3E%3Cellipse%20cx%3D%2262%22%20cy%3D%2258%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%2314020a%22%2F%3E%3Cpath%20d%3D%22M28%2078%20Q50%20102%2072%2078%22%20fill%3D%22none%22%20stroke%3D%22%2314020a%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat, #3a0712; }
+.tp-root[class*="tp-theme-smile"] .tp-textbox.tp-voice-m { background: #fff8f0; border: 2px dashed #b3122e; border-radius: 6px 18px 8px 22px; color: #b3122e; font-weight: 700; transform: rotate(1.1deg); }
+.tp-root.tp-theme-smile-dark .tp-textbox.tp-voice-m { background: #0c0306; color: #ff4d6d; border-color: #ff4d6d; }
+
+/* スロットの見知らぬ顔 */
+.sl-face.sl-sym-face { width: 58px; height: 58px; background: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2231%22%20rx%3D%2221%22%20ry%3D%2225%22%20fill%3D%22%23eee4d4%22%20stroke%3D%22%23a8977e%22%20stroke-width%3D%221.5%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2227%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%230b0508%22%2F%3E%3Cellipse%20cx%3D%2238%22%20cy%3D%2227%22%20rx%3D%224.6%22%20ry%3D%226%22%20fill%3D%22%230b0508%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2225.6%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2225.6%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M16%2038%20Q30%2052%2044%2038%22%20fill%3D%22none%22%20stroke%3D%22%235a0f1c%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+
+/* ニコ(案内役のアイコン) */
+.tp-avatar[class*="tp-avatar-nk-"] svg { overflow: visible; }
+.tp-avatar-nk-happy svg { animation: nk-bob 1.7s ease-in-out infinite; }
+@keyframes nk-bob { 50% { transform: translateY(-3px); } }
+.tp-avatar-nk-broken svg { animation: tp-jitter 2.4s steps(1) infinite; }
+/* <<< smile */

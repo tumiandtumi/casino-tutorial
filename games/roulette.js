@@ -148,6 +148,12 @@
       return null;
     },
 
+    /** 賭け先 kind(数字1つなら number)が、出た数字 n で当たるか */
+    betWins(kind, number, n) {
+      const k = KINDS[kind];
+      return !!k && k.wins(Number(n), { number });
+    },
+
     validateSetup() { return []; },
 
     create(root, setup, ctx) {
@@ -352,6 +358,7 @@
           const head = S.result + '(' + colorLabel[colorOf(S.result)] + ')';
           if (gained > 0) { showBanner(head + ' 当たり! +' + gained, 'win'); ctx.sfx('win'); }
           else { showBanner(head + ' はずれ', 'lose'); ctx.sfx('lose'); }
+          if (ctx.report) ctx.report({ game: 'roulette', win: gained > 0, result: S.result });
           await wait(900, o);
         },
         async clear(p, o) {

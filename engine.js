@@ -43,6 +43,9 @@
       const r = this.root;
       r.innerHTML = '';
       r.classList.add('tp-root');
+      // 見た目のテーマ(特別なファイル用。ふだんは指定なし)
+      Array.from(r.classList).filter((c) => c.indexOf('tp-theme-') === 0).forEach((c) => r.classList.remove(c));
+      if (this.t.theme) r.classList.add('tp-theme-' + this.t.theme);
 
       this.header = el('div', 'tp-header');
       this.titleEl = el('div', 'tp-title', this.t.title || '');
@@ -71,6 +74,11 @@
       this.finger.innerHTML = '<span class="tp-finger-ring"></span><span class="tp-finger-hand">👆</span>';
       this.catcher = el('div', 'tp-catcher');
       this.textbox = el('div', 'tp-textbox');
+      // 案内役(speaker を指定したステップだけ出る)
+      this.avatar = el('div', 'tp-avatar');
+      this.avatar.dataset.secret = 'avatar';
+      this.avatarName = el('div', 'tp-avatar-name');
+      this.textbox.append(this.avatar, this.avatarName);
       this.textEl = el('div', 'tp-text');
       this.nextMark = el('div', 'tp-next', '▼');
       this.textbox.append(this.textEl, this.nextMark);
@@ -79,7 +87,8 @@
       r.append(this.header, this.stage);
 
       this.game = this.def.create(this.board, this.t.setup || {}, {
-        sfx: (name) => this.sound.sfx(name)
+        sfx: (name) => this.sound.sfx(name),
+        report: (r) => { if (this.opt.onResult) this.opt.onResult(r); }
       });
 
       this.onResize = () => this.placeSpot();
@@ -162,6 +171,7 @@
       // 途中から再生するときは、それまでの盤面の動きを一瞬で済ませる
       for (let i = 0; i < startAt; i++) {
         const s = steps[i];
+        if (!this.isActive(s)) continue;
         if ((s.type === 'demo' || s.type === 'input') && s.action) {
           try { await this.game.perform(s.action, s.params, { animate: false }); } catch (e) { /* 途中の失敗は無視 */ }
         }
@@ -169,6 +179,7 @@
 
       for (let i = startAt; i < steps.length; i++) {
         if (this.stopped) return;
+        if (!this.isActive(steps[i])) continue;
         this.setProgress(i, steps.length);
         if (this.opt.onStep) this.opt.onStep(i);
         try {
@@ -186,14 +197,51 @@
       if (this.opt.onEnd) this.opt.onEnd();
     }
 
+    /** BGMの指定があるステップは、そのBGMのときだけ再生する */
+    isActive(s) {
+      return !s.onlyBgm || s.onlyBgm === (this.t.bgm || 'none');
+    }
+
+    /** ステップごとの演出(暗転・ノイズ・揺れ・赤)と話し手の見た目 */
+    applyLook(s) {
+      const st = this.stage;
+      st.classList.toggle('tp-black-mode', s.fx === 'black');
+      this.root.classList.toggle('tp-fx-glitch', s.fx === 'glitch' || s.fx === 'black');
+      this.root.classList.toggle('tp-fx-red', s.fx === 'red');
+      this.textbox.classList.toggle('tp-voice-m', s.voice === 'mimori');
+      const sp = s.speaker && (this.t.speakers || {})[s.speaker];
+      this.textbox.classList.toggle('tp-has-avatar', !!sp);
+      if (sp) {
+        this.avatar.innerHTML = sp.svg || '';
+        this.avatar.className = 'tp-avatar tp-avatar-' + (s.mood || sp.mood || 'normal');
+        this.avatarName.textContent = sp.name || '';
+      }
+      if (s.fx === 'shake') {
+        this.root.classList.remove('tp-fx-shake');
+        void this.root.offsetWidth;
+        this.root.classList.add('tp-fx-shake');
+      }
+    }
+
+    clearLook() {
+      this.stage.classList.remove('tp-black-mode');
+      this.root.classList.remove('tp-fx-glitch', 'tp-fx-red');
+      this.textbox.classList.remove('tp-voice-m');
+    }
+
     setProgress(i, n) {
       this.progressBar.style.width = (n ? (i / n) * 100 : 0) + '%';
     }
 
     async runStep(s) {
-      if (s.type === 'text') return this.runText(s);
-      if (s.type === 'demo') return this.runDemo(s);
-      if (s.type === 'input') return this.runInput(s);
+      this.applyLook(s);
+      try {
+        if (s.type === 'text') return await this.runText(s);
+        if (s.type === 'demo') return await this.runDemo(s);
+        if (s.type === 'input') return await this.runInput(s);
+      } finally {
+        this.clearLook();
+      }
     }
 
     /** 強調する場所:ステップで選んだ場所 → ゲームが決める場所(賭け先のマスなど)→ 動きの標準 */
@@ -271,6 +319,7 @@
           const ok = pressed === s.action &&
             (!this.def.matchInput || this.def.matchInput(s.action, s.params || {}, detail || {}));
           if (!ok) {
+            if (this.opt.onWrong) this.opt.onWrong(pressed, detail || {});
             this.sound.sfx('wrong');
             const hint = s.hint || ('ここでは「' + (say || a.label) + '」を選びましょう');
             this.typeText(hint, s.position, targetId).finish();
@@ -281,6 +330,7 @@
           }
           busy = true;
           this.game.setInput(null);
+          if (this.opt.onInput) this.opt.onInput(pressed, detail || {});
           this.sound.sfx('correct');
           this.clearSpot();
           this.textbox.classList.remove('tp-prompt');
@@ -444,6 +494,7 @@
     const steps = tutorial.steps || [];
     for (let i = 0; i < steps.length; i++) {
       const s = steps[i];
+      if (s.onlyBgm && s.onlyBgm !== (tutorial.bgm || 'none')) continue;
       if (s.type === 'text') {
         if (!String(s.text || '').trim()) problems.push({ index: i, message: '本文が空です' });
         continue;
