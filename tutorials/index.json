@@ -28,18 +28,18 @@
     "updatedAt": "2026-12-15T03:47:05.710Z"
   },
   {
-    "id": "poker-basic",
-    "title": "ポーカー(テキサスホールデム)の遊び方",
-    "game": "poker",
-    "description": "手札2枚と場の5枚で役を作るゲーム。賭けの流れを覚えよう。",
-    "updatedAt": "2026-10-27T18:07:29.654Z"
-  },
-  {
     "id": "poker-poker",
     "title": "ポーカー(テキサスホールデム)の遊び方",
     "game": "poker",
     "description": "手札2枚と場の5枚で役を作るゲーム。",
     "updatedAt": "2026-11-16T06:46:00.466Z"
+  },
+  {
+    "id": "poker-basic",
+    "title": "ポーカー(テキサスホールデム)の遊び方",
+    "game": "poker",
+    "description": "手札2枚と場の5枚で役を作るゲーム。賭けの流れを覚えよう。",
+    "updatedAt": "2026-12-16T00:08:53.466Z"
   },
   {
     "id": "roulette-kbc",
