@@ -120,16 +120,12 @@
       const deckInfo = parseDeck(opts.deck);
       const deck = deckInfo.cards;
       const startChips = Number.isFinite(Number(opts.chips)) ? Number(opts.chips) : 100;
-      // dealerPreset:最初からディーラーが持っているカード(作成ツールには出さない、特別なファイル用)
-      const preset = parseDeck(opts.dealerPreset).cards;
-      const presetNames = String(opts.presetNames || '').split(/[\s,、]+/).filter(Boolean);
-      const presetHand = () => preset.map((card, i) => ({ card, hidden: false, name: presetNames[i] || '' }));
 
       const S = {
         drawIndex: 0,
         chips: startChips,
         pendingBet: 0,
-        dealer: presetHand(), // { card, hidden, name }
+        dealer: [],          // { card, hidden }
         hands: [],           // { cards: [], bet, done, result }
         active: 0,
         phase: 'betting',    // betting → player → dealer → settled
@@ -185,16 +181,14 @@
       root.append(table, controls);
 
       // ---------- 描画 ----------
-      function cardEl(card, hidden, enter, name) {
+      function cardEl(card, hidden, enter) {
         const c = el('div', 'bj-card' + (hidden ? ' bj-back' : '') + (enter ? ' bj-enter' : ''));
         if (!hidden) {
           const red = card.suit === 'H' || card.suit === 'D';
           if (red) c.classList.add('bj-red');
-          c.dataset.rank = card.rank;
           c.append(el('span', 'bj-rank', card.rank), el('span', 'bj-suit', SUITS[card.suit]));
           c.append(el('span', 'bj-pip', SUITS[card.suit]));
         }
-        if (name) c.append(el('span', 'bj-name', name));
         return c;
       }
 
@@ -211,8 +205,7 @@
       function render(animate) {
         // ディーラー
         dealerHand.innerHTML = '';
-        dealerHand.classList.toggle('bj-many', S.dealer.length > 6);
-        S.dealer.forEach((d, i) => dealerHand.append(cardEl(d.card, d.hidden, animate && i >= lastCounts.dealer, d.name)));
+        S.dealer.forEach((d, i) => dealerHand.append(cardEl(d.card, d.hidden, animate && i >= lastCounts.dealer)));
         const visible = S.dealer.filter((d) => !d.hidden).map((d) => d.card);
         if (!S.dealer.length) dealerTotal.textContent = '';
         else if (S.dealer.some((d) => d.hidden)) dealerTotal.textContent = totalText(visible) + ' + ?';
@@ -309,8 +302,8 @@
           S.hands = [{ cards: [], bet: S.pendingBet, done: false, result: null }];
           S.pendingBet = 0;
           S.active = 0;
-          S.dealer = presetHand();
-          const order = preset.length ? ['p', 'p'] : ['p', 'd', 'p', 'dh'];
+          S.dealer = [];
+          const order = ['p', 'd', 'p', 'dh'];
           for (const who of order) {
             const card = draw();
             if (who === 'p') S.hands[0].cards.push(card);
@@ -422,12 +415,11 @@
           else if (won && lost) showBanner('1勝1敗', '');
           else showBanner('引き分け', '');
           ctx.sfx(won > lost ? 'win' : (lost > won ? 'lose' : 'tap'));
-          if (ctx.report) ctx.report({ game: 'blackjack', win: won > lost });
           render(o.animate);
           await wait(700, o);
         },
         async clear(p, o) {
-          S.dealer = presetHand();
+          S.dealer = [];
           S.hands = [];
           S.pendingBet = 0;
           S.active = 0;

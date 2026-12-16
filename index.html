@@ -14,8 +14,6 @@
   <script src="games/blackjack.js"></script>
   <script src="games/roulette.js"></script>
   <script src="games/poker.js"></script>
-  <script src="games/slot.js"></script>
-  <script src="games/dice.js"></script>
   <!-- 新しいゲームを追加したら、ここに games/○○.js を足す -->
   <script src="engine.js"></script>
   <script>
@@ -54,26 +52,12 @@
               startAt: d.startAt || 0,
               skipIntro: !!d.skipIntro,
               onStep: (i) => parent.postMessage({ type: 'step', index: i }, '*'),
-              onEnd: () => parent.postMessage({ type: 'end' }, '*'),
-              onResult: (r) => parent.postMessage({ type: 'result', result: r }, '*'),
-              onInput: (a, detail) => parent.postMessage({ type: 'input', action: a, detail }, '*'),
-              onWrong: (a, detail) => parent.postMessage({ type: 'wrong', action: a, detail }, '*')
+              onEnd: () => parent.postMessage({ type: 'end' }, '*')
             });
           } else if (d.type === 'stop' && runner) {
             runner.stop();
           }
         });
-        // 指の位置を CSS 変数にしておく(特別なファイルの「目線が追ってくる」演出用。ふだんは何にも使われない)
-        document.addEventListener('pointermove', (e) => {
-          const r = document.documentElement.style;
-          r.setProperty('--nk-x', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
-          r.setProperty('--nk-y', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
-        }, { passive: true });
-        // data-secret のついた場所を押したら知らせる(特別なファイルの探索用)
-        document.addEventListener('click', (e) => {
-          const s = e.target.closest && e.target.closest('[data-secret]');
-          if (s) parent.postMessage({ type: 'secret', id: s.dataset.secret }, '*');
-        }, true);
         message('左の「再生」を押すと、ここにスマホの画面が表示されます');
         parent.postMessage({ type: 'ready' }, '*');
         return;
